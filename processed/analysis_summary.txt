@@ -1,0 +1,37 @@
+=== Hepatitis C Dataset Analysis ===
+Average biomarker values by category:
+                   Age        ALB        ALP        ALT         AST        BIL       CHE      CHOL        CREA         GGT       PROT
+Category                                                                                                                             
+Blood Donor  47.174905  42.188023  68.163308  26.803612   26.517871   8.570152  8.386464  5.494316   79.159696   29.097909  72.096008
+Cirrhosis    54.291667  31.958333  93.220833   8.129167  114.695833  60.500000  3.428333  3.918333  155.195833  135.591667  69.062500
+Fibrosis     49.666667  43.000000  37.841667  19.300000   88.383333  14.166667  8.440833  4.792500   69.858333   68.383333  74.841667
+Hepatitis    40.650000  43.600000  41.405000  20.635000   81.675000  16.350000  9.236500  5.139000   73.505000  102.900000  74.390000
+
+Rule-based classification correct: 551
+Total observations: 582
+Accuracy: 94.67%
+
+=== Cause of Death Dataset Analysis ===
+Global total deaths:
+acute_hepatitis          3784791
+alcohol_use_disorders    4819018
+
+Top increases in acute hepatitis deaths:
+country/territory
+Kenya      731
+Somalia    550
+Uganda     147
+Chad        93
+Burundi     77
+
+Top decreases in acute hepatitis deaths:
+country/territory
+India        -30795
+China        -22436
+Bangladesh    -6202
+Indonesia     -5756
+Pakistan      -2596
+
+=== Liver Cancer Dataset Analysis ===
+RStudio handles liver cancer EDA, probability comparison, and chi-square analysis.
+Python keeps only the predictive model for liver cancer.

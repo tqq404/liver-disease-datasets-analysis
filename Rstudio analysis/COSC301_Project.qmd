@@ -1,0 +1,46 @@
+---
+title: "COSC301_Project"
+author: "Truc Quang"
+format: html
+editor: visual
+---
+
+## Does hepatitis B increase the probability of developing liver cancer compared to alcohol-related risk factors?
+
+```{r}
+# Load libraries
+#| echo: false
+library(tidyverse)
+library(readr)
+library(ggplot2)
+# Load dataset
+data <- read_csv("synthetic_liver_cancer_dataset.csv")
+
+# View structure
+glimpse(data)
+
+# Remove missing values
+data <- na.omit(data)
+
+# Convert to proper types
+data$hepatitis_b <- as.factor(data$hepatitis_b)
+data$liver_cancer <- as.factor(data$liver_cancer)
+
+#Distribution of cancer (1 = liver cancer, 0 = not)
+ggplot(data, aes(x = liver_cancer)) +
+  geom_bar(fill = "blue") +
+  ggtitle("Distribution of Liver Cancer Cases")
+
+#Cancer vs Hepatitis B
+ggplot(data, aes(x = hepatitis_b, fill = liver_cancer)) +
+  geom_bar(position = "fill") +
+  ylab("Proportion") +
+  ggtitle("Liver Cancer Proportion by Hepatitis B Status")+
+geom_text(stat="count", aes(label=after_stat(count)), position=position_fill(vjust=0.5))
+data %>%
+  group_by(hepatitis_b) %>%
+  summarise(prob_cancer = mean(as.numeric(as.character(liver_cancer))))
+
+# Perform a chi-square tests for propotional to confirm the analysis about there is a storng relationship between people
+chisq.test(table(data$hepatitis_b, data$liver_cancer))
+```
